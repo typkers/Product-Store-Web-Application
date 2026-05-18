@@ -1,0 +1,49 @@
+<header th:fragment="myheader"
+        xmlns:th="http://www.thymeleaf.org">
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <div class="d-flex align-items-center w-100 justify-content-between">
+
+                <div class="d-flex align-items-center">
+                    <a class="navbar-brand" th:href="@{/}">ProductStore</a>
+
+                    <ul class="navbar-nav flex-row ms-3">
+
+                        <!-- ADMIN -->
+                        <li class="nav-item">
+                            <a class="nav-link px-2" th:href="@{/admin/product}">Admin: Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-2" th:href="@{/admin/product/add}">Admin: Add Product</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-2" th:href="@{/admin/category/add}">Admin: Add Category</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-2" th:href="@{/admin/product/seed}">Admin: Seed</a>
+                        </li>
+
+                        <!-- USER -->
+                        <li class="nav-item">
+                            <a class="nav-link px-2" th:href="@{/shop/products}">Shop</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-2" th:href="@{/shop/cart}">Cart</a>
+                        </li>
+
+                        <!-- PUBLIC -->
+                        <li class="nav-item">
+                            <a class="nav-link px-2" th:href="@{/author}">Author</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <a class="btn btn-sm btn-light" th:href="@{/login}">Login</a>
+                    <a class="btn btn-sm btn-outline-light" th:href="@{/logout}">Logout</a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</header>

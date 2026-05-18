@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_shared/_layout :: layout(~{::title}, ~{::main})}">
+<title>Start Page</title>
+
+<main class="container">
+    <h1>ProductStore</h1>
+
+    <hr class="my-4"/>
+
+    <h3>Go to:</h3>
+
+    <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-danger" th:href="@{/admin/product}">Admin: Products</a>
+        <a class="btn btn-danger" th:href="@{/admin/category/add}">Admin: Add Category</a>
+
+        <a class="btn btn-primary" th:href="@{/shop/products}">User: Shop Products</a>
+        <a class="btn btn-primary" th:href="@{/shop/cart}">User: Cart</a>
+
+        <a class="btn btn-outline-primary" th:href="@{/author}">Author</a>
+    </div>
+
+</main>
+</html>

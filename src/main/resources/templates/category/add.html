@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_shared/_layout :: layout(~{::title}, ~{::main})}">
+<title>Add category</title>
+<main>
+  <h1>Add a new category</h1>
+
+  <p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+  <form th:action="@{/category/add}" th:object="${category}" method="post">
+    <p>Name:
+      <input type="text" th:field="*{name}" />
+    </p>
+
+    <p>Code:
+      <input type="text" th:field="*{code}" />
+    </p>
+
+    <p>
+      <button type="submit">Add</button>
+    </p>
+  </form>
+</main>
+</html>

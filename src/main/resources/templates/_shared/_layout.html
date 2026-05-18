@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"
+      th:fragment="layout(title, main)"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="text/html; UTF-8">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+          crossorigin="anonymous"></script>
+  <title th:replace="${title}">Products</title>
+</head>
+<body>
+<header th:replace="~{_shared/_header::myheader}"> </header>
+<main th:replace="${main}">
+  <p>This content should not be visible.</p>
+</main>
+<footer th:replace="~{_shared/_footer::myfooter}"> </footer>
+</body>
+</html>

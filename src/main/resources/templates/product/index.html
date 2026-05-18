@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_shared/_layout :: layout(~{::title}, ~{::main})}">
+<title>Products list</title>
+<main>
+    <div class="content">
+        <h1>Products list</h1>
+        <a class="btn btn-primary" th:href="@{/admin/product/add}">Add product</a>
+
+        <table class="display table table-bordered" style="width:800px">
+            <thead class="text-center">
+            <tr>
+                <th class="text-right">Id</th>
+                <th class="text-left">Name</th>
+                <th class="text-left">Category</th>
+                <th class="text-left">Price</th>
+                <th class="text-left">Weight</th>
+                <th class="text-center" colspan="3">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${productRows}">
+                <td class="text-right" th:text="${row.id}"></td>
+                <td class="text-left" th:text="${row.name}"></td>
+                <td class="text-left" th:text="${row.categoryName}"></td>
+                <td class="text-left" th:text="${row.price}"></td>
+                <td class="text-left" th:text="${row.weight}"></td>
+
+                <td>
+                    <a class="btn btn-primary" th:href="@{/admin/product/details(id=${row.id})}">details</a>
+                </td>
+                <td>
+                    <a class="btn btn-primary" th:href="@{/admin/product/{id}/edit(id=${row.id})}">edit</a>
+                </td>
+                <td>
+                    <form th:action="@{/admin/product/delete}" method="post" style="display:inline;">
+                        <input type="hidden" name="id" th:value="${row.id}" />
+                        <button class="btn btn-danger" type="submit">remove</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="content">
+        <h1>Category</h1>
+        <a class="btn btn-primary" th:href="@{/admin/category/add}">Add Category</a>
+
+        <table class="display table table-bordered" style="width:600px; margin-top:10px;">
+            <thead class="text-center">
+            <tr>
+                <th class="text-right">Id</th>
+                <th class="text-left">Name</th>
+                <th class="text-left">Code</th>
+                <th class="text-center" colspan="2">Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="category : ${categoryList}">
+                <td class="text-right" th:text="${category.id}"></td>
+                <td class="text-left" th:text="${category.name}"></td>
+                <td class="text-left" th:text="${category.code}"></td>
+
+                <td>
+                    <a class="btn btn-primary"
+                       th:href="@{/admin/category/{id}/edit(id=${category.id})}">
+                        edit
+                    </a>
+                </td>
+
+                <td>
+                    <form th:action="@{/admin/category/delete}"
+                          method="post"
+                          style="display:inline;">
+                        <input type="hidden"
+                               name="id"
+                               th:value="${category.id}" />
+                        <button class="btn btn-danger"
+                                type="submit">
+                            remove
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</html>
